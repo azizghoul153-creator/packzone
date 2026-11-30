@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue — PackZone</title>
+<meta name="description" content="Cartons, boîtes, sacs kraft, enveloppes, protections, emballages alimentaires et articles personnalisés.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/theme.js"></script>
+</head>
+<body data-page="catalogue">
+<div id="site-header"></div>
+
+<main>
+  <section class="guides-hero" style="padding:56px 0 44px">
+    <div class="container">
+      <p class="breadcrumb"><a href="index.html">Accueil</a> / Boutique</p>
+      <h1 class="title-lg" id="catalog-title" style="font-size:clamp(36px,4.4vw,56px)">Tout le catalogue</h1>
+      <p class="muted" style="margin-top:12px;font-size:17px;max-width:640px">Découvrez notre sélection de boîtes, sacs, pochettes et emballages alimentaires. Les formats et tarifs sont confirmés sur demande.</p>
+    </div>
+  </section>
+
+  <section class="container" style="padding-top:36px;padding-bottom:96px">
+    <input class="input catalog-search" id="catalog-search" type="search" placeholder="Rechercher un produit…" aria-label="Rechercher un produit">
+    <div class="chips" role="group" aria-label="Filtrer par catégorie" id="cat-chips" style="margin-top:18px"></div>
+    <p class="muted" id="catalog-count" style="margin:18px 0 20px;font-size:15px" aria-live="polite"></p>
+    <div class="grid grid-auto" id="catalog-grid"></div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/api-supabase.js"></script>
+<script src="assets/js/boot.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Créer un compte — PackZone</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/theme.js"></script>
+</head>
+<body data-page="inscription">
+<div id="site-header"></div>
+
+<main class="container" style="padding-top:64px;padding-bottom:96px">
+  <div class="auth-layout" style="align-items:flex-start">
+    <div class="auth-main" style="flex:999 1 560px">
+      <h1>Créer un compte</h1>
+      <p class="muted" style="margin:8px 0 26px">Quelques informations pour commander plus vite et suivre vos livraisons.</p>
+      <form class="form" id="register-form">
+        <div class="field"><label for="i-prenom">Prénom</label><input class="input" id="i-prenom" name="prenom" type="text" required autocomplete="given-name"></div>
+        <div class="field"><label for="i-nom">Nom</label><input class="input" id="i-nom" name="nom" type="text" required autocomplete="family-name"></div>
+        <div class="field"><label for="i-mail">E-mail</label><input class="input" id="i-mail" name="email" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="i-tel">Téléphone / WhatsApp</label><input class="input" id="i-tel" name="telephone" type="tel" required autocomplete="tel"></div>
+        <div class="field"><label for="i-boutique">Nom de la boutique (facultatif)</label><input class="input" id="i-boutique" name="boutique" type="text" autocomplete="organization"></div>
+        <div class="field"><label for="i-activite">Votre activité</label>
+          <select class="select" id="i-activite" name="activite">
+            <option>Vente en ligne</option><option>Boutique / magasin</option><option>Pâtisserie, café, restaurant</option>
+            <option>Cosmétiques / parfumerie</option><option>Artisan / créateur</option><option>TPE / PME</option><option>Particulier</option>
+          </select>
+        </div>
+        <div class="field"><label for="i-pwd">Mot de passe</label>
+          <input class="input" id="i-pwd" name="motdepasse" type="password" required minlength="8" autocomplete="new-password" aria-describedby="i-pwd-help">
+          <span class="help" id="i-pwd-help">8 caractères minimum</span>
+        </div>
+        <div class="field"><label for="i-pwd2">Confirmer le mot de passe</label>
+          <input class="input" id="i-pwd2" name="confirmation" type="password" required autocomplete="new-password">
+          <button type="button" class="btn-link" data-toggle-pwd="i-pwd,i-pwd2" aria-pressed="false" style="align-self:flex-start;min-height:36px;font-size:13px">Afficher</button>
+        </div>
+        <div class="full" style="display:flex;flex-direction:column;gap:4px">
+          <label class="checkbox"><input type="checkbox" name="cgv" required>J'accepte les conditions générales de vente et la politique de confidentialité.</label>
+          <label class="checkbox"><input type="checkbox" name="offres">Je souhaite recevoir les promotions et nouveautés PackZone.</label>
+        </div>
+        <p class="alert alert-error full" id="register-error" role="alert" hidden></p>
+        <div class="full" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+          <button type="submit" class="btn btn-accent" style="min-height:54px;font-weight:800">Créer mon compte</button>
+          <span class="muted">Déjà client ? <a href="connexion.html" style="font-weight:700">Se connecter</a></span>
+        </div>
+      </form>
+    </div>
+
+    <div class="card-kraft" style="flex:1 1 320px;min-width:0;border-radius:28px;display:flex;flex-direction:column;gap:16px">
+      <h2 style="font-size:26px;font-weight:800;line-height:1.15">Pourquoi créer un compte ?</h2>
+      <span class="check"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Historique de toutes vos commandes</span>
+      <span class="check"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Recommande en un clic pour votre réassort</span>
+      <span class="check"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Adresses de livraison enregistrées</span>
+      <span class="check"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Remises sur les commandes répétées</span>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/api-supabase.js"></script>
+<script src="assets/js/boot.js"></script>
+</body>
+</html>

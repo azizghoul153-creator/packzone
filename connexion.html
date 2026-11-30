@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Se connecter — PackZone</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/theme.js"></script>
+</head>
+<body data-page="connexion">
+<div id="site-header"></div>
+
+<main class="container" style="padding-top:64px;padding-bottom:96px">
+  <div class="auth-layout">
+    <div class="auth-aside dark-card" style="border-radius:28px;padding:clamp(32px,4vw,52px);display:flex;flex-direction:column;gap:18px">
+      <p class="eyebrow" style="color:#D49A5C;margin:0">Espace client</p>
+      <h2 class="title-md" style="font-size:clamp(30px,3.4vw,42px)">Content de vous revoir !</h2>
+      <p style="color:#C9D1DD;font-size:17px">Votre compte PackZone vous fait gagner du temps à chaque réapprovisionnement.</p>
+      <div class="check-list" style="margin-top:8px">
+        <span class="check"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Suivez vos commandes en cours</span>
+        <span class="check"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Recommandez en un clic</span>
+        <span class="check"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Enregistrez vos adresses de livraison</span>
+        <span class="check"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Profitez des remises fidélité</span>
+      </div>
+    </div>
+
+    <div class="auth-main">
+      <!-- Connexion -->
+      <div id="login-box">
+        <h1>Se connecter</h1>
+        <p class="muted" style="margin:8px 0 26px">Accédez à votre espace client PackZone.</p>
+        <form class="form-stack" id="login-form">
+          <div class="field"><label for="l-id">E-mail ou téléphone</label><input class="input" id="l-id" name="identifiant" type="text" required autocomplete="username"></div>
+          <div class="field"><label for="l-pwd">Mot de passe</label>
+            <div class="pwd-wrap"><input class="input" id="l-pwd" name="motdepasse" type="password" required autocomplete="current-password"><button type="button" data-toggle-pwd="l-pwd" aria-pressed="false">Afficher</button></div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+            <label class="checkbox" style="align-items:center"><input type="checkbox" name="souvenir">Se souvenir de moi</label>
+            <button type="button" class="btn-link" id="show-forgot" style="font-size:14px">Mot de passe oublié ?</button>
+          </div>
+          <p class="alert alert-error" id="login-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary btn-block" style="min-height:54px">Se connecter</button>
+        </form>
+        <p class="auth-foot">Pas encore de compte ? <a href="inscription.html" style="font-weight:700">Créer un compte</a></p>
+      </div>
+
+      <!-- Mot de passe oublié -->
+      <div id="forgot-box" hidden>
+        <h1 style="font-size:34px">Mot de passe oublié</h1>
+        <p class="muted" style="margin:8px 0 26px">Indiquez votre e-mail : nous vous enverrons un lien pour choisir un nouveau mot de passe.</p>
+        <p class="alert alert-success" id="forgot-ok" role="status" hidden style="margin-bottom:18px">Si un compte existe avec cette adresse, un e-mail de réinitialisation vient d'être envoyé.</p>
+        <form class="form-stack" id="forgot-form">
+          <div class="field"><label for="r-mail">E-mail</label><input class="input" id="r-mail" name="email" type="email" required autocomplete="email"></div>
+          <button type="submit" class="btn btn-primary btn-block" style="min-height:54px">Envoyer le lien</button>
+        </form>
+        <button type="button" class="btn-link" id="hide-forgot" style="margin-top:18px">← Retour à la connexion</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/api-supabase.js"></script>
+<script src="assets/js/boot.js"></script>
+</body>
+</html>

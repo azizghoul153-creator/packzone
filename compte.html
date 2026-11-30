@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon compte — PackZone</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/theme.js"></script>
+</head>
+<body data-page="compte">
+<div id="site-header"></div>
+
+<main class="container" style="padding-top:56px;padding-bottom:96px">
+
+  <!-- Visiteur non connecté -->
+  <div class="card empty-state" id="acct-guest" hidden style="border-radius:28px">
+    <h1 class="title-md">Connectez-vous pour accéder à votre compte</h1>
+    <p class="muted">Retrouvez vos commandes, vos adresses et vos informations.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px">
+      <a class="btn btn-primary" href="connexion.html">Se connecter</a>
+      <a class="btn btn-outline" href="inscription.html">Créer un compte</a>
+    </div>
+  </div>
+
+  <!-- Client connecté -->
+  <div id="acct-user" hidden>
+    <div class="account-head">
+      <div class="account-id">
+        <span class="big-avatar" id="acct-initial" aria-hidden="true">C</span>
+        <div>
+          <h1 class="title-lg" style="font-size:clamp(30px,3.6vw,44px)">Bonjour, <span id="acct-name"></span></h1>
+          <p class="muted" id="acct-sub"></p>
+        </div>
+      </div>
+      <button type="button" class="btn btn-outline" id="acct-logout" style="border-color:#D9CDB8;color:#9B2C2C">Se déconnecter</button>
+    </div>
+
+    <div class="chips" role="tablist" aria-label="Mon compte" id="acct-tabs" style="margin-bottom:24px">
+      <button type="button" class="chip" role="tab" id="t-commandes" aria-controls="tab-commandes" aria-selected="true">Mes commandes</button>
+      <button type="button" class="chip" role="tab" id="t-adresses" aria-controls="tab-adresses" aria-selected="false" tabindex="-1">Mes adresses</button>
+      <button type="button" class="chip" role="tab" id="t-infos" aria-controls="tab-infos" aria-selected="false" tabindex="-1">Mes informations</button>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+      <div class="card" style="flex:999 1 560px;min-width:0;padding:clamp(24px,3vw,36px)">
+
+        <!-- Commandes -->
+        <div role="tabpanel" id="tab-commandes" aria-labelledby="t-commandes">
+          <h2 style="font-size:26px;font-weight:800;margin-bottom:18px">Mes commandes</h2>
+          <div id="orders-empty" hidden>
+            <p class="muted" style="margin-bottom:18px">Vous n'avez pas encore passé de commande.</p>
+            <a class="btn btn-accent" href="catalogue.html">Voir le catalogue</a>
+          </div>
+          <div id="orders-list" style="display:flex;flex-direction:column;gap:14px"></div>
+        </div>
+
+        <!-- Adresses -->
+        <div role="tabpanel" id="tab-adresses" aria-labelledby="t-adresses" hidden>
+          <h2 style="font-size:26px;font-weight:800;margin-bottom:18px">Mes adresses</h2>
+          <div class="grid" id="addr-list" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-bottom:22px"></div>
+          <p class="muted" id="addr-empty" hidden style="margin-bottom:22px">Aucune adresse enregistrée pour le moment.</p>
+          <form class="form" id="address-form" style="background:#F7F3EC;border-radius:18px;padding:22px">
+            <p class="full" style="font-weight:700">Ajouter une adresse</p>
+            <div class="field"><label for="a-label">Nom de l'adresse</label><input class="input" id="a-label" name="libelle" type="text" required placeholder="Boutique, Dépôt…" style="background:#fff"></div>
+            <div class="field"><label for="a-gouv">Gouvernorat</label><select class="select" id="a-gouv" name="gouvernorat" required style="background:#fff"></select></div>
+            <div class="field full"><label for="a-adr">Adresse</label><input class="input" id="a-adr" name="adresse" type="text" required autocomplete="street-address" style="background:#fff"></div>
+            <div class="full"><button type="submit" class="btn btn-primary">Enregistrer l'adresse</button></div>
+          </form>
+        </div>
+
+        <!-- Informations -->
+        <div role="tabpanel" id="tab-infos" aria-labelledby="t-infos" hidden>
+          <h2 style="font-size:26px;font-weight:800;margin-bottom:18px">Mes informations</h2>
+          <dl class="specs" style="grid-template-columns:minmax(140px,200px) 1fr">
+            <dt>Prénom et nom</dt><dd id="i-fullname"></dd>
+            <dt>E-mail</dt><dd id="i-email"></dd>
+            <dt>Téléphone</dt><dd id="i-tel"></dd>
+            <dt>Boutique</dt><dd id="i-boutique"></dd>
+            <dt>Activité</dt><dd id="i-activite"></dd>
+          </dl>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px">
+            <a class="btn btn-outline" href="contact.html">Modifier mes informations</a>
+            <a class="btn btn-outline" href="connexion.html#oubli" style="border-color:#D9CDB8">Changer de mot de passe</a>
+          </div>
+        </div>
+      </div>
+
+      <div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:18px">
+        <div class="dark-card" style="padding:28px">
+          <p class="eyebrow" style="color:#D49A5C;font-size:13px;margin:0">Programme fidélité</p>
+          <p id="orders-count" style="margin:8px 0 6px;font-family:var(--font-display);font-size:24px;font-weight:800;line-height:1.2">0 commande passée</p>
+          <p style="color:#C9D1DD;font-size:15px">Remise de [X] % à partir de la [N]e commande. Tarifs dégressifs sur les achats en quantité.</p>
+        </div>
+        <div class="card" style="padding:28px;display:flex;flex-direction:column;gap:12px">
+          <p style="font-weight:700">Besoin d'aide ?</p>
+          <p class="muted" style="font-size:15px">Une question sur une commande, un retour ou un devis ?</p>
+          <a class="btn btn-outline" href="contact.html">Contacter PackZone</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/api-supabase.js"></script>
+<script src="assets/js/boot.js"></script>
+</body>
+</html>

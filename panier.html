@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Votre panier — PackZone</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/theme.js"></script>
+</head>
+<body data-page="panier">
+<div id="site-header"></div>
+
+<main class="container" style="padding-top:48px;padding-bottom:96px">
+  <p class="breadcrumb"><a href="index.html">Accueil</a> / Panier</p>
+  <h1 class="title-lg" style="font-size:clamp(36px,4.4vw,52px);margin-bottom:32px">Votre panier</h1>
+
+  <!-- Confirmation -->
+  <div class="card" id="order-done" role="status" hidden style="max-width:760px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(32px,5vw,56px)">
+    <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#1F7A5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6"/></svg>
+    <h2 class="title-md">Merci, votre commande est enregistrée !</h2>
+    <p class="muted">Référence : <strong id="order-ref"></strong></p>
+    <p class="muted" id="order-pay" hidden></p>
+    <p class="lead" style="font-size:17px">Nous vous contactons rapidement par téléphone ou WhatsApp pour confirmer la disponibilité, le montant et la date de livraison.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
+      <a class="btn btn-primary" href="catalogue.html">Continuer mes achats</a>
+      <a class="btn btn-outline" href="compte.html#commandes">Suivre mes commandes</a>
+    </div>
+  </div>
+
+  <!-- Panier vide -->
+  <div class="card empty-state" id="cart-empty" hidden>
+    <span class="empty-icon"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#14233B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg></span>
+    <h2 class="title-md" style="font-size:28px">Votre panier est vide</h2>
+    <p class="muted">Parcourez le catalogue ou choisissez un pack prêt à l'emploi.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px">
+      <a class="btn btn-accent" href="catalogue.html">Voir le catalogue</a>
+      <a class="btn btn-outline" href="packs.html">Voir les packs</a>
+    </div>
+  </div>
+
+  <!-- Panier rempli -->
+  <div class="cart-layout" id="cart-full" hidden>
+    <div class="cart-lines">
+      <div id="cart-lines"></div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:20px 0">
+        <a class="btn-link" href="catalogue.html" style="display:inline-flex;align-items:center">← Continuer mes achats</a>
+        <button type="button" class="btn-link" id="clear-cart" style="color:#4A5568;font-weight:500">Vider le panier</button>
+      </div>
+    </div>
+
+    <div class="cart-side">
+      <div class="dark-card" style="padding:28px">
+        <h2 style="font-size:24px;font-weight:800;margin-bottom:18px">Récapitulatif</h2>
+        <div class="summary-row"><span>Articles</span><span id="sum-count">0</span></div>
+        <div class="summary-row"><span>Sous-total</span><span id="sum-sub"></span></div>
+        <div class="summary-row"><span>Livraison</span><span id="sum-fee"></span></div>
+        <div class="summary-total"><span>Total</span><span id="sum-total"></span></div>
+        <p style="margin-top:14px;font-size:13px;color:#C9D1DD">Les articles « sur devis » sont chiffrés avec vous avant la confirmation. Les frais de livraison éventuels sont confirmés avant l'expédition.</p>
+      </div>
+
+      <form class="card form-stack" id="order-form" style="padding:28px">
+        <h2 style="font-size:22px;font-weight:800">Vos coordonnées</h2>
+        <p class="muted" style="font-size:14px;margin-top:-8px">Déjà client ? <a href="connexion.html?next=panier.html">Connectez-vous</a> pour remplir automatiquement.</p>
+        <div class="field"><label for="o-nom">Nom et prénom</label><input class="input" id="o-nom" name="nom" type="text" required autocomplete="name"></div>
+        <div class="field"><label for="o-tel">Téléphone / WhatsApp</label><input class="input" id="o-tel" name="telephone" type="tel" required autocomplete="tel"></div>
+        <div class="field"><label for="o-gouv">Gouvernorat</label><select class="select" id="o-gouv" name="gouvernorat" required></select></div>
+        <div class="field"><label for="o-adr">Adresse de livraison</label><input class="input" id="o-adr" name="adresse" type="text" required autocomplete="street-address"></div>
+        <div class="field"><label for="o-note">Remarque (facultatif)</label><textarea class="textarea" id="o-note" name="remarque" rows="3"></textarea></div>
+        <fieldset class="pay-box">
+          <legend>Mode de paiement</legend>
+          <label class="pay-opt"><input type="radio" name="paiement" value="livraison" checked>
+            <span class="pay-body"><span class="pay-title">Paiement à la livraison</span><span class="pay-sub">Vous réglez en espèces à la réception de votre commande.</span></span></label>
+          <label class="pay-opt"><input type="radio" name="paiement" value="carte">
+            <span class="pay-body"><span class="pay-title">Carte bancaire</span><span class="pay-sub">Visa, Mastercard, CIB</span>
+              <span class="pay-logos" id="pay-logos"><img src="assets/img/cartes/visa.svg" alt="Visa" width="48" height="30" data-brand="visa"><img src="assets/img/cartes/mastercard.svg" alt="Mastercard" width="48" height="30" data-brand="mastercard"><img src="assets/img/cartes/cib.svg" alt="CIB" width="48" height="30" data-brand="cib"></span></span></label>
+          <div class="card-panel" id="card-panel" hidden>
+            <p class="pay-note" id="pay-note"></p>
+            <div id="card-fields">
+              <div class="card-preview" aria-hidden="true">
+                <div class="cp-top"><span class="cp-chip"></span><img id="cp-brand" alt="" width="48" height="30" hidden></div>
+                <div class="cp-num" id="cp-num">•••• •••• •••• ••••</div>
+                <div class="cp-row"><span id="cp-name">NOM DU TITULAIRE</span><span id="cp-exp">MM/AA</span></div>
+              </div>
+              <div class="field"><label for="cc-num">Numéro de carte</label><input class="input" id="cc-num" type="text" inputmode="numeric" autocomplete="cc-number" maxlength="23" placeholder="1234 5678 9012 3456"></div>
+              <div class="field"><label for="cc-name">Nom du titulaire</label><input class="input" id="cc-name" type="text" autocomplete="cc-name" maxlength="40" placeholder="Comme sur la carte"></div>
+              <div class="pay-two">
+                <div class="field"><label for="cc-exp">Expiration</label><input class="input" id="cc-exp" type="text" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/AA"></div>
+                <div class="field"><label for="cc-cvc">Code CVC</label><input class="input" id="cc-cvc" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="123"></div>
+              </div>
+              <button type="button" class="btn-link" id="cc-test" hidden>Remplir une carte de test</button>
+              <p class="pay-lock">🔒 Les données de carte ne sont ni enregistrées ni envoyées à PackZone.</p>
+            </div>
+          </div>
+        </fieldset>
+        <p class="alert alert-error" id="order-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-accent btn-block" style="min-height:54px;font-weight:800">Valider ma commande</button>
+        <a class="btn btn-outline btn-block" data-wa-link href="contact.html">Commander via WhatsApp</a>
+        <p class="muted" style="font-size:13px">Nous confirmons chaque commande par téléphone ou WhatsApp avant l'envoi.</p>
+      </form>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/api-supabase.js"></script>
+<script src="assets/js/boot.js"></script>
+</body>
+</html>

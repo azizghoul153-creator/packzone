@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packs Starter, Business et Premium — PackZone</title>
+<meta name="description" content="Des packs d'emballage prêts à l'emploi pour débuter, pour une activité régulière ou pour des besoins importants.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/theme.js"></script>
+</head>
+<body data-page="packs">
+<div id="site-header"></div>
+
+<main>
+  <section class="section-dark">
+    <div class="container" style="padding:80px 24px 96px">
+      <div class="head-center">
+        <p class="eyebrow">Packs thématiques</p>
+        <h1 class="title-lg" style="font-size:clamp(36px,4.4vw,56px)">Un pack pour chaque étape de votre activité</h1>
+        <p class="lead" style="margin-top:18px">Des assortiments prêts à l'emploi pour commencer vite, sans acheter trop ni oublier l'essentiel.</p>
+      </div>
+      <div class="packs">
+        <div class="pack">
+          <div><p class="name">Starter</p><p class="sub">Pour débuter votre activité</p></div>
+          <p class="price" id="price-starter">[PRIX] DT</p>
+          <div class="check-list" id="list-starter"></div>
+          <button type="button" class="btn btn-accent" data-add="pack-starter">Ajouter au panier</button>
+          <a class="center" href="produit.html?id=pack-starter" style="color:inherit;font-weight:600">Voir la fiche du pack</a>
+        </div>
+        <div class="pack featured">
+          <span class="ribbon">Recommandé</span>
+          <div><p class="name">Business</p><p class="sub">Pour une activité régulière</p></div>
+          <p class="price" id="price-business">[PRIX] DT</p>
+          <div class="check-list" id="list-business"></div>
+          <button type="button" class="btn btn-primary" data-add="pack-business">Ajouter au panier</button>
+          <a class="center" href="produit.html?id=pack-business" style="color:inherit;font-weight:600">Voir la fiche du pack</a>
+        </div>
+        <div class="pack">
+          <div><p class="name">Premium</p><p class="sub">Pour des besoins importants</p></div>
+          <p class="price">Sur devis</p>
+          <div class="check-list">
+            <span class="check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Volumes adaptés à votre activité</span>
+            <span class="check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Articles personnalisés à votre logo</span>
+            <span class="check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Suivi de réapprovisionnement</span>
+            <span class="check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Tarifs dégressifs</span>
+          </div>
+          <a class="btn btn-outline-light" href="contact.html">Demander un devis</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding:88px 0">
+    <div class="container grid grid-2">
+      <div class="card-kraft" style="padding:40px">
+        <p class="eyebrow">Personnalisation</p>
+        <h2 class="title-md" style="font-size:32px;margin-bottom:14px">Ajoutez votre logo à vos emballages</h2>
+        <p class="lead" style="font-size:16px;margin-bottom:22px">Stickers, étiquettes, cartes de remerciement et sacs avec logo, selon les capacités de nos fournisseurs. Le devis est validé avec vous avant toute production.</p>
+        <a class="btn btn-primary" href="catalogue.html?cat=Personnalis%C3%A9">Voir les articles personnalisés</a>
+      </div>
+      <div class="card" style="padding:40px">
+        <p class="eyebrow">Professionnels &amp; volumes</p>
+        <h2 class="title-md" style="font-size:32px;margin-bottom:18px">Plus vous commandez, plus vous économisez</h2>
+        <div class="check-list">
+          <span class="check"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Tarifs dégressifs pour les achats en quantité</span>
+          <span class="check"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Remises sur les commandes répétées</span>
+          <span class="check"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Offres groupées : cartons + ruban + papier de protection</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/api-supabase.js"></script>
+<script src="assets/js/boot.js"></script>
+</body>
+</html>
